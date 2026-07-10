@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReNu Chiropractic Health</title>
+    <!-- Tailwind CSS for modern styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- GSAP for smooth animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <!-- Three.js for 3D Spine -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <style>
+        body { margin: 0; overflow-x: hidden; font-family: 'Inter', sans-serif; }
+        
+        /* 3D Intro Overlay */
+        #intro-container {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: radial-gradient(circle at center, #1a2a3a 0%, #0d151c 100%);
+            z-index: 50;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: opacity 1s ease-in-out;
+        }
+
+        #canvas-container {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+        }
+
+        #intro-text {
+            position: absolute;
+            bottom: 10%;
+            text-align: center;
+            pointer-events: none;
+            text-shadow: 0px 4px 15px rgba(0,0,0,0.5);
+        }
+
+        /* Hide main content initially */
+        #main-content {
+            opacity: 0;
+            display: none;
+        }
+        
+        /* Custom brand colors based on screenshots */
+        .bg-renu-teal { background-color: #6b9090; }
+        .text-renu-teal { color: #6b9090; }
+        .bg-renu-gray { background-color: #d1d5d5; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- 3D Interactive Intro -->
+    <div id="intro-container">
+        <div id="canvas-container"></div>
+        <div id="intro-text">
+            <h1 class="text-4xl md:text-6xl font-light tracking-wide mb-2">ReNu <span class="font-bold">Chiropractic</span></h1>
+            <p class="text-lg md:text-xl text-gray-300 animate-pulse">Select a point on the spine to begin your healing journey.</p>
+        </div>
+    </div>
+
+    <!-- Main Website Content -->
+    <div id="main-content">
+        
+        <!-- Navigation -->
+        <nav class="bg-white shadow-md fixed w-full z-40 top-0">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between h-20">
+                    <div class="flex items-center">
+                        <!-- Placeholder for ReNu Logo -->
+                        <span class="text-3xl font-bold text-gray-800 tracking-tighter">><span class="text-renu-teal">nu</span></span>
+                        <span class="ml-2 text-xl text-gray-600 font-light hidden md:block">RENU CHIROPRACTIC</span>
+                    </div>
+                    <div class="hidden md:flex items-center space-x-8">
+                        <a href="#services" class="text-gray-600 hover:text-renu-teal transition">Services</a>
+                        <a href="#protocol" class="text-gray-600 hover:text-renu-teal transition">Our Protocol</a>
+                        <a href="#team" class="text-gray-600 hover:text-renu-teal transition">Our Team</a>
+                        <a href="#locations" class="text-gray-600 hover:text-renu-teal transition">Locations</a>
+                        <a href="#contact" class="bg-renu-teal text-white px-6 py-2 rounded hover:bg-opacity-90 transition shadow-lg">Schedule Appointment</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <header class="relative pt-20 h-[80vh] flex items-center justify-center bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80');">
+            <div class="absolute inset-0 bg-black bg-opacity-60"></div>
+            <div class="relative z-10 text-center px-4 max-w-4xl mx-auto">
+                <h2 class="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight">We Welcome New Patients</h2>
+                <p class="text-xl text-gray-200 mb-10 font-light">Expert chiropractic care for pain, injury & recovery in Beaverton, Aloha, Hillsboro & Happy Valley, OR.</p>
+                <a href="#contact" class="bg-white text-gray-900 px-8 py-4 rounded font-semibold hover:bg-gray-100 transition shadow-xl text-lg">Request An Appointment Today</a>
+            </div>
+        </header>
+
+        <!-- Services Section -->
+        <section id="services" class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="text-center mb-16">
+                    <h3 class="text-3xl font-bold text-gray-800">Our Services</h3>
+                    <div class="w-24 h-1 bg-renu-teal mx-auto mt-4"></div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+                    <!-- Service Cards -->
+                    <div class="p-8 border rounded-lg hover:shadow-2xl transition duration-300 group cursor-pointer">
+                        <div class="w-20 h-20 mx-auto bg-gray-100 rounded-full flex items-center justify-center mb-6 group-hover:bg-renu-teal transition">
+                            <svg class="w-10 h-10 text-gray-500 group-hover:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        </div>
+                        <h4 class="text-xl font-semibold mb-3">Auto Injuries</h4>
+                        <p class="text-gray-600 text-sm">Comprehensive care for whiplash and collision-related trauma.</p>
+                    </div>
+                    <div class="p-8 border rounded-lg hover:shadow-2xl transition duration-300 group cursor-pointer">
+                        <div class="w-20 h-20 mx-auto bg-gray-100 rounded-full flex items-center justify-center mb-6 group-hover:bg-renu-teal transition">
+                            <svg class="w-10 h-10 text-gray-500 group-hover:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                        </div>
+                        <h4 class="text-xl font-semibold mb-3">Low Back Pain</h4>
+                        <p class="text-gray-600 text-sm">Targeted adjustments to alleviate chronic lower back discomfort.</p>
+                    </div>
+                    <div class="p-8 border rounded-lg hover:shadow-2xl transition duration-300 group cursor-pointer">
+                        <div class="w-20 h-20 mx-auto bg-gray-100 rounded-full flex items-center justify-center mb-6 group-hover:bg-renu-teal transition">
+                            <svg class="w-10 h-10 text-gray-500 group-hover:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                        </div>
+                        <h4 class="text-xl font-semibold mb-3">Headaches</h4>
+                        <p class="text-gray-600 text-sm">Relief from tension headaches and migraines through alignment.</p>
+                    </div>
+                    <div class="p-8 border rounded-lg hover:shadow-2xl transition duration-300 group cursor-pointer">
+                        <div class="w-20 h-20 mx-auto bg-gray-100 rounded-full flex items-center justify-center mb-6 group-hover:bg-renu-teal transition">
+                            <svg class="w-10 h-10 text-gray-500 group-hover:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
+                        </div>
+                        <h4 class="text-xl font-semibold mb-3">Chronic Pain</h4>
+                        <p class="text-gray-600 text-sm">Long-term management and recovery strategies for full-body wellness.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ReNu Protocol Section -->
+        <section id="protocol" class="py-20 bg-renu-gray">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="text-center mb-16">
+                    <h3 class="text-3xl font-bold text-gray-800">How Can Our Doctors Help You?</h3>
+                    <p class="mt-4 text-gray-600 max-w-3xl mx-auto">With our progressive ReNu treatment protocol, your body will go through a particular plan of care to repair itself correctly and fully.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                    <div>
+                        <h4 class="text-xl font-bold mb-4 border-b-2 border-renu-teal pb-2 inline-block">RELIEVE</h4>
+                        <p class="text-gray-700 text-sm">Our primary goal during this phase of care is to relieve pain and help patients feel better quickly.</p>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-bold mb-4 border-b-2 border-renu-teal pb-2 inline-block">RESTORE</h4>
+                        <p class="text-gray-700 text-sm">Muscles and tissues heal more thoroughly, preventing further injury. The aim is returning your body to full function.</p>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-bold mb-4 border-b-2 border-renu-teal pb-2 inline-block">REHAB</h4>
+                        <p class="text-gray-700 text-sm">Chiropractic care and exercises strengthen your body to prevent physical problems from returning.</p>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-bold mb-4 border-b-2 border-renu-teal pb-2 inline-block">RENU</h4>
+                        <p class="text-gray-700 text-sm">Once you are ReNu'd, you feel rejuvenated and can concentrate on maintenance care to sustain long-term wellness.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer / Contact -->
+        <footer id="contact" class="bg-[#2d2d2d] text-white pt-16 pb-8">
+            <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-12 border-b border-gray-600 pb-12">
+                <div>
+                    <h4 class="text-2xl font-bold mb-6">><span class="text-renu-teal">nu</span> RENU</h4>
+                    <p class="text-gray-400 text-sm">Serving Oregon with expert chiropractic and wellness care.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">Quick Links</h4>
+                    <ul class="space-y-3 text-gray-400 text-sm">
+                        <li><a href="#" class="hover:text-renu-teal transition">Our Mission</a></li>
+                        <li><a href="#team" class="hover:text-renu-teal transition">Meet the Team</a></li>
+                        <li><a href="#" class="hover:text-renu-teal transition">Patient FAQ</a></li>
+                    </ul>
+                </div>
+                <div id="locations">
+                    <h4 class="text-lg font-semibold mb-6">Contact Us</h4>
+                    <ul class="space-y-3 text-gray-400 text-sm">
+                        <li class="flex items-center"><span class="mr-3">📍</span> 3615 SW Hall Blvd., Beaverton, OR 97005</li>
+                        <li class="flex items-center"><span class="mr-3">📞</span> (503) 406-2020</li>
+                        <li class="flex items-center"><span class="mr-3">✉️</span> info@renuchiro.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="text-center text-gray-500 text-sm mt-8">
+                &copy; 2026 ReNu Chiropractic Health, LLC. All Rights Reserved.
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Check local storage to see if the user has visited before
+        const hasVisited = localStorage.getItem('renu_has_visited');
+        const introContainer = document.getElementById('intro-container');
+        const mainContent = document.getElementById('main-content');
+
+        if (hasVisited) {
+            // If visited, bypass the 3D intro immediately
+            introContainer.style.display = 'none';
+            mainContent.style.display = 'block';
+            mainContent.style.opacity = '1';
+        } else {
+            // First time visitor: Initialize Three.js Scene
+            mainContent.style.display = 'block'; // Block but hidden via opacity
+
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(window.devicePixelRatio);
+            document.getElementById('canvas-container').appendChild(renderer.domElement);
+
+            // Lighting
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+            scene.add(ambientLight);
+            
+            const pointLight = new THREE.PointLight(0x6b9090, 2);
+            pointLight.position.set(5, 5, 5);
+            scene.add(pointLight);
+
+            const pointLight2 = new THREE.PointLight(0x3a5a5a, 2);
+            pointLight2.position.set(-5, -5, -5);
+            scene.add(pointLight2);
+
+            // Group to hold our "spine"
+            const spineGroup = new THREE.Group();
+            scene.add(spineGroup);
+
+            // Create procedural spine (abstract nodes)
+            // Note: For a high-fidelity medical site, replace this loop with a GLTFLoader to import a .glb spine model.
+            const nodeCount = 12;
+            const interactableNodes = [];
+            const sections = ['#services', '#protocol', '#team', '#locations'];
+            
+            let sectionIndex = 0;
+
+            for (let i = 0; i < nodeCount; i++) {
+                const isMajorNode = (i % 3 === 0) && sectionIndex < sections.length;
+                
+                const geometry = new THREE.SphereGeometry(isMajorNode ? 0.4 : 0.2, 32, 32);
+                const material = new THREE.MeshPhongMaterial({ 
+                    color: isMajorNode ? 0x6b9090 : 0x4a6060,
+                    emissive: isMajorNode ? 0x224444 : 0x000000,
+                    shininess: 100,
+                    transparent: true,
+                    opacity: 0.9
+                });
+                
+                const node = new THREE.Mesh(geometry, material);
+                
+                // Curve the spine slightly
+                const yPos = (i - (nodeCount/2)) * 0.8;
+                const xPos = Math.sin(yPos * 0.5) * 0.5;
+                
+                node.position.set(xPos, -yPos, 0); // Inverted Y so it goes top to bottom
+                
+                if (isMajorNode) {
+                    node.userData = { targetSection: sections[sectionIndex] };
+                    interactableNodes.push(node);
+                    sectionIndex++;
+                    
+                    // Add a glowing ring around interactable nodes
+                    const ringGeo = new THREE.RingGeometry(0.6, 0.65, 32);
+                    const ringMat = new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide, transparent: true, opacity: 0.5 });
+                    const ring = new THREE.Mesh(ringGeo, ringMat);
+                    ring.position.copy(node.position);
+                    ring.lookAt(new THREE.Vector3(0, 0, 1));
+                    spineGroup.add(ring);
+                }
+                
+                spineGroup.add(node);
+            }
+
+            camera.position.z = 10;
+
+            // Raycaster for mouse interaction
+            const raycaster = new THREE.Raycaster();
+            const mouse = new THREE.Vector2();
+
+            window.addEventListener('mousemove', (event) => {
+                mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
+                mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
+            });
+
+            window.addEventListener('click', () => {
+                raycaster.setFromCamera(mouse, camera);
+                const intersects = raycaster.intersectObjects(interactableNodes);
+
+                if (intersects.length > 0) {
+                    const target = intersects[0].object.userData.targetSection;
+                    transitionToSite(target);
+                }
+            });
+
+            // Animation Loop
+            let hoveredNode = null;
+
+            function animate() {
+                requestAnimationFrame(animate);
+
+                // Gentle floating rotation
+                spineGroup.rotation.y = Math.sin(Date.now() * 0.001) * 0.2;
+                spineGroup.position.y = Math.sin(Date.now() * 0.002) * 0.2;
+
+                // Handle Hover effects
+                raycaster.setFromCamera(mouse, camera);
+                const intersects = raycaster.intersectObjects(interactableNodes);
+
+                if (intersects.length > 0) {
+                    document.body.style.cursor = 'pointer';
+                    if (hoveredNode !== intersects[0].object) {
+                        if (hoveredNode) gsap.to(hoveredNode.scale, { x: 1, y: 1, z: 1, duration: 0.3 });
+                        hoveredNode = intersects[0].object;
+                        gsap.to(hoveredNode.scale, { x: 1.5, y: 1.5, z: 1.5, duration: 0.3 });
+                    }
+                } else {
+                    document.body.style.cursor = 'default';
+                    if (hoveredNode) {
+                        gsap.to(hoveredNode.scale, { x: 1, y: 1, z: 1, duration: 0.3 });
+                        hoveredNode = null;
+                    }
+                }
+
+                renderer.render(scene, camera);
+            }
+
+            animate();
+
+            // Resize handler
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+
+            // Transition logic triggered by clicking a node
+            function transitionToSite(targetSectionId) {
+                // Set local storage flag
+                localStorage.setItem('renu_has_visited', 'true');
+
+                // Animate out the 3D container
+                gsap.to(introContainer, {
+                    opacity: 0,
+                    duration: 1,
+                    ease: "power2.inOut",
+                    onComplete: () => {
+                        introContainer.style.display = 'none';
+                        // Clean up WebGL context memory
+                        renderer.dispose();
+                    }
+                });
+
+                // Fade in the main site
+                gsap.to(mainContent, {
+                    opacity: 1,
+                    duration: 1.5,
+                    delay: 0.5,
+                    ease: "power2.out",
+                    onComplete: () => {
+                        // Scroll smoothly to the clicked section
+                        document.querySelector(targetSectionId).scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            }
+        }
+    </script>
+</body>
+</html>
